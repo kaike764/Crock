@@ -1,0 +1,362 @@
+/* Variáveis de Cores e Temas - Inspirado na logomarca (Vintage / De Casa) */
+:root {
+    --primary: #E07A3E;         /* Laranja rústico / vintage da logo */
+    --primary-hover: #C56631;
+    --bg-color: #FDF6E3;        /* Fundo cor de papel envelhecido / creme claro */
+    --card-bg: #FFFDF9;         /* Cartões levemente off-white */
+    --text-main: #4A3320;       /* Marrom bem escuro, cor de café/chocolate */
+    --text-muted: #7A5C43;      /* Marrom médio */
+    --border-color: #E8D5C4;    /* Borda sutil de tom terroso */
+    --whatsapp-green: #25D366;
+    --whatsapp-hover: #1EBE5D;
+    --shadow: 0 4px 15px rgba(74, 51, 32, 0.08); /* Sombra mais dura e clássica */
+    --radius: 8px;             /* Bordas menos arredondadas, aspecto mais tradicional */
+    --font-family: 'Georgia', serif; /* Fonte serifada para visual "receita de vó" */
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    
+    /* Fundo Quadriculado (Toalha de Mesa) */
+    background-color: #FFFFFF;
+    background-image: 
+        linear-gradient(90deg, rgba(122, 92, 67, 0.15) 50%, transparent 50%),
+        linear-gradient(rgba(122, 92, 67, 0.15) 50%, transparent 50%);
+    background-size: 40px 40px;
+    
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Container principal - Limita a largura para melhor leitura */
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Cabeçalho */
+.app-header {
+    text-align: center;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    max-width: 100%;
+    width: 350px; /* Tamanho ajustado para dar ainda mais destaque */
+    height: auto;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 6px 12px rgba(74, 51, 32, 0.15));
+}
+
+/* Grid de Produtos (Mobile-First é formato lista) */
+.products-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cartão do Produto */
+.product-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Sempre em coluna para a imagem brilhar */
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 123, 84, 0.15);
+    border-color: var(--border-color);
+}
+
+/* Espaço da imagem */
+.product-image {
+    width: 100%;
+    height: 250px; /* Imagem grande em todas as telas */
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--border-color);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cobre todo o espaço mas mantendo a proporção correta no formato maior */
+    transition: transform 0.8s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05); /* Efeito mais sutil e clássico */
+}
+
+/* Informações do Produto */
+.product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    align-items: center; /* Centraliza o conteúdo (inclusive o seletor no mobile) */
+}
+
+.product-info h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.unit-price {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg-color);
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+/* Container de Sabores (Pim-Pim) */
+.flavors-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.flavor-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-color);
+    padding: 8px 15px;
+    border-radius: 12px;
+    border: 1px dashed var(--border-color); /* Toque "feito em casa" */
+}
+
+.flavor-option span {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+/* Seletor de Quantidade */
+.quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    background: var(--card-bg);
+    border-radius: 50px;
+    padding: 4px;
+    width: fit-content;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.btn-qty {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-color);
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Acessibilidade visual nos botões */
+.btn-qty:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-qty:active {
+    transform: scale(0.95);
+}
+
+.qty-display {
+    min-width: 40px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Seção do Formulário / Checkout */
+.checkout-section {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.required {
+    color: var(--primary);
+}
+
+.form-group input {
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: var(--font-family);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 123, 84, 0.2);
+}
+
+/* Ações de Checkout e Preço Total */
+.checkout-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.total-price-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-color);
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px dashed var(--border-color);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.total-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* Botão de Finalizar no WhatsApp */
+.btn-finish {
+    background: var(--whatsapp-green);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: var(--font-family);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+}
+
+.btn-finish:hover {
+    background: var(--whatsapp-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+}
+
+.btn-finish:active {
+    transform: translateY(0);
+}
+
+.whatsapp-icon {
+    stroke: currentColor;
+}
+
+/* Responsividade - Desktop e Tablets maiores (formato grid) */
+@media (min-width: 768px) {
+    .app-container {
+        max-width: 900px;
+    }
+    
+    .products-grid {
+        flex-direction: row;
+        align-items: stretch;
+    }
+    
+    .product-card {
+        flex: 1; /* Ocupam metades iguais */
+        padding: 30px;
+    }
+    
+    .product-image {
+        height: 280px; /* Imagem um pouco maior no PC */
+    }
+    
+    .flavor-option {
+        width: 100%;
+    }
+    
+    .checkout-section {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+    
+    .form-group {
+        flex: 1; /* Campo de nome ocupa o resto */
+    }
+    
+    .checkout-actions {
+        flex: 1; /* Agrupa o total e o botão ocupando o mesmo peso que o input */
+    }
+
+    .btn-finish {
+        width: 100%; 
+    }
+}

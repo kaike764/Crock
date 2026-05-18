@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crock & Creck Doces - Encomendas</title>
+    <!-- Preconnect for Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Link to our stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- CABEÇALHO -->
+        <header class="app-header">
+            <img src="logo3.png" alt="Crock & Creck Doces com Amendoins" class="logo">
+        </header>
+
+        <!-- PRINCIPAL -->
+        <main>
+            <!-- SEÇÃO DE PRODUTOS -->
+            <section class="products-grid">
+                <!-- Produto 1: Pim-Pim (Com opções de sabor) -->
+                <article class="product-card" data-id="pimpim">
+                    <div class="product-image">
+                        <img src="pim-pim.png" alt="Pim-Pim">
+                    </div>
+                    <div class="product-info">
+                        <h2>Pim-Pim <span class="unit-price">R$5,50 un</span></h2>
+                        
+                        <div class="flavors-container">
+                            <div class="flavor-option" data-flavor="caramelo">
+                                <span>Açúcar Mascavo</span>
+                                <div class="quantity-selector">
+                                    <button class="btn-qty btn-minus" aria-label="Diminuir Pim-Pim Caramelo">-</button>
+                                    <span class="qty-display" aria-live="polite">0</span>
+                                    <button class="btn-qty btn-plus" aria-label="Aumentar Pim-Pim Caramelo">+</button>
+                                </div>
+                            </div>
+                            
+                            <div class="flavor-option" data-flavor="chocolate">
+                                <span>Chocolate</span>
+                                <div class="quantity-selector">
+                                    <button class="btn-qty btn-minus" aria-label="Diminuir Pim-Pim Chocolate">-</button>
+                                    <span class="qty-display" aria-live="polite">0</span>
+                                    <button class="btn-qty btn-plus" aria-label="Aumentar Pim-Pim Chocolate">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 2: Pé-de-Moleque -->
+                <article class="product-card" data-id="pedemoleque">
+                    <div class="product-image">
+                        <img src="pe-de-moleque3.png" alt="Pé-de-Moleque">
+                    </div>
+                    <div class="product-info">
+                        <h2>Pé-de-Moleque <span class="unit-price">R$7,00 un</span></h2>
+                        <div class="quantity-selector">
+                            <button class="btn-qty btn-minus" aria-label="Diminuir quantidade do Pé-de-Moleque">-</button>
+                            <span class="qty-display" aria-live="polite">0</span>
+                            <button class="btn-qty btn-plus" aria-label="Aumentar quantidade do Pé-de-Moleque">+</button>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- SEÇÃO DE CHECKOUT -->
+            <section class="checkout-section">
+                <!-- Formulário de Identificação -->
+                <div class="form-group">
+                    <label for="customerName">Nome Completo do Cliente <span class="required">*</span></label>
+                    <input type="text" id="customerName" placeholder="Ex: João da Silva" required>
+                </div>
+                
+                <!-- Ações de Checkout -->
+                <div class="checkout-actions">
+                    <div class="total-price-container">
+                        <span>Total da Compra:</span>
+                        <strong class="total-value" id="totalPriceDisplay">R$ 0,00</strong>
+                    </div>
+
+                    <!-- Botão de Ação (WhatsApp) -->
+                    <button id="btnFinish" class="btn-finish">
+                        <span class="btn-text">Finalizar Encomenda pelo WhatsApp</span>
+                        <!-- Ícone do WhatsApp em SVG para ficar leve e nativo -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="whatsapp-icon">
+                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Z"/>
+                            <path d="M14 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Z"/>
+                            <path d="M9.5 13.5c.5 1 1.5 1 2.5 1s2-.5 2.5-1"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Link to our JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
